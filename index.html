@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSX Empreendimentos - Energia Solar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* ===== VARIÁVEIS E CONFIGURAÇÕES GERAIS ===== */
+        :root {
+            --verde-principal: #2ecc71;
+            --verde-claro: #d4edda;
+            --verde-escuro: #27ae60;
+            --amarelo-sol: #f1c40f;
+            --amarelo-escuro: #f39c12;
+            --laranja-energia: #e67e22;
+            --cinza-claro: #f8f9fa;
+            --cinza-escuro: #2c3e50;
+            --branco: #ffffff;
+            --preto: #2c3e50;
+            --sombra: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transicao: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--preto);
+            background-color: var(--branco);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            color: var(--branco);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--cinza-escuro);
+            position: relative;
+            padding-bottom: 20px;
+            text-align: center;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--amarelo-sol), var(--verde-principal));
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--verde-escuro);
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--cinza-escuro);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, var(--verde-principal), var(--verde-escuro));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transicao);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(46, 204, 113, 0.4);
+        }
+
+        .btn-amarelo {
+            background: linear-gradient(135deg, var(--amarelo-sol), var(--laranja-energia));
+            box-shadow: 0 5px 15px rgba(241, 196, 15, 0.3);
+        }
+
+        /* ===== HEADER COM LOGO AINDA MAIOR ===== */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            padding: 0;
+            height: 90px; /* Aumentei a altura do header */
+            display: flex;
+            align-items: center;
+        }
+
+        /* Quando o header está visível */
+        header.visible {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Quando o header está escondido (rolou para baixo) */
+        header.hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px; /* Ajustado para nova altura */
+            width: 100%;
+        }
+
+        /* LOGO MUITO MAIOR - AINDA MAIS DESTAQUE */
+        .header-logo {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            height: 90px; /* Altura total do header */
+        }
+
+        .header-logo-img {
+            height: 85px; /* Logo quase do tamanho do header (90px) - AUMENTADA */
+            width: auto;
+            max-width: 450px; /* Largura máxima maior */
+            object-fit: contain;
+            transition: var(--transicao);
+            padding: 2px 0; /* Reduzi o padding para ganhar espaço */
+        }
+
+        .header-logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* MENU DESKTOP - LADO DIREITO */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin: 0 15px; /* Espaçamento entre os itens */
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cinza-escuro);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transicao);
+            padding: 8px 0;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--amarelo-sol), var(--verde-principal));
+            border-radius: 3px;
+            transition: var(--transicao);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: var(--cinza-escuro);
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* ===== HERO SECTION SIMPLIFICADA ===== */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.9)), 
+                        url('https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 180px 0 120px;
+            margin-top: 90px; /* Ajustado para nova altura do header */
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            margin-bottom: 30px;
+            font-size: 2.8rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            color: var(--cinza-claro);
+            line-height: 1.6;
+        }
+
+        .hero-btn {
+            margin-top: 40px;
+        }
+
+        /* ===== SEÇÃO QUEM SOMOS ===== */
+        .sobre {
+            background-color: var(--cinza-claro);
+        }
+
+        .sobre-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .sobre-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            height: 400px;
+        }
+
+        .sobre-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== CARROSSEL MODERNO - UMA IMAGEM POR VEZ ===== */
+        .galeria-servicos {
+            background-color: var(--cinza-claro);
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .galeria-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        /* Container principal do carrossel */
+        .carrossel-container {
+            position: relative;
+            max-width: 1100px;
+            margin: 0 auto;
+            height: 600px;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+        }
+
+        /* Slides do carrossel */
+        .carrossel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carrossel-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 2;
+        }
+
+        /* Conteúdo do slide (imagem + texto lado a lado) */
+        .slide-content {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            background: white;
+        }
+
+        /* Parte da imagem (50%) */
+        .slide-imagem {
+            flex: 0 0 50%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-imagem img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s ease;
+        }
+
+        .carrossel-slide.active .slide-imagem img {
+            transform: scale(1.05);
+        }
+
+        /* Parte do texto (50%) */
+        .slide-texto {
+            flex: 0 0 50%;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            position: relative;
+        }
+
+        /* Categoria */
+        .slide-categoria {
+            display: inline-block;
+            padding: 8px 20px;
+            background: var(--amarelo-sol);
+            color: var(--preto);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: fit-content;
+        }
+
+        /* Título do slide */
+        .slide-titulo {
+            font-size: 2.2rem;
+            color: var(--cinza-escuro);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        /* Descrição do slide */
+        .slide-descricao {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        /* Botões de navegação */
+        .carrossel-btn-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: var(--verde-escuro);
+            cursor: pointer;
+            transition: var(--transicao);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carrossel-btn-nav:hover {
+            background: var(--verde-principal);
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carrossel-btn-nav.prev {
+            left: 20px;
+        }
+
+        .carrossel-btn-nav.next {
+            right: 20px;
+        }
+
+        /* Indicadores do carrossel */
+        .carrossel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .carrossel-indicator {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #ddd;
+            border: none;
+            cursor: pointer;
+            transition: var(--transicao);
+            position: relative;
+        }
+
+        .carrossel-indicator.active {
+            background: var(--verde-principal);
+            transform: scale(1.3);
+        }
+
+        .carrossel-indicator::after {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 50%;
+        }
+
+        /* Contador de slides */
+        .carrossel-counter {
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            color: var(--cinza-escuro);
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ===== SEÇÃO SERVIÇOS DETALHADOS ===== */
+        .servicos-detalhados {
+            background: var(--branco);
+        }
+
+        .servicos-lista {
+            max-width: 900px;
+            margin: 50px auto 0;
+        }
+
+        .servico-item {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--sombra);
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+            transition: var(--transicao);
+            border-left: 6px solid var(--verde-principal);
+        }
+
+        .servico-item:hover {
+            transform: translateX(10px);
+        }
+
+        .servico-icon {
+            width: 80px;
+            height: 80px;
+            min-width: 80px;
+            background: linear-gradient(135deg, var(--amarelo-sol), var(--laranja-energia));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .servico-texto h3 {
+            margin-bottom: 15px;
+        }
+
+        .servico-texto ul {
+            margin: 15px 0 25px;
+            padding-left: 20px;
+        }
+
+        .servico-texto ul li {
+            margin-bottom: 8px;
+            color: #555;
+            list-style: disc;
+        }
+
+        /* ===== SEÇÃO DIFERENCIAIS ===== */
+        .diferenciais {
+            background-color: var(--cinza-claro);
+        }
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .diferencial-card {
+            background: var(--branco);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: var(--sombra);
+            transition: var(--transicao);
+            border: 2px solid transparent;
+        }
+
+        .diferencial-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--verde-principal);
+        }
+
+        .diferencial-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--verde-principal), var(--verde-escuro));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* ===== SEÇÃO CTA ===== */
+        .cta {
+            background: var(--branco);
+            color: var(--preto);
+            text-align: center;
+        }
+
+        .cta h2 {
+            color: var(--cinza-escuro);
+        }
+
+        .cta h2::after {
+            background: var(--amarelo-sol);
+        }
+
+        .cta p {
+            color: var(--cinza-escuro);
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 1.3rem;
+        }
+
+        .contato-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .contato-item {
+            background: var(--cinza-claro);
+            padding: 30px;
+            border-radius: 15px;
+            transition: var(--transicao);
+        }
+
+        .contato-item:hover {
+            background: var(--branco);
+            transform: translateY(-10px);
+            box-shadow: var(--sombra);
+        }
+
+        .contato-item i {
+            font-size: 2.5rem;
+            color: var(--amarelo-sol);
+            margin-bottom: 20px;
+        }
+
+        .contato-item h3 {
+            color: var(--verde-escuro);
+        }
+
+        .contato-item p {
+            color: var(--cinza-escuro);
+            font-size: 1.1rem;
+        }
+
+        /* ===== BOTÃO WHATSAPP ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: var(--transicao);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        /* ===== FOOTER SEM RETÂNGULO BRANCO E LOGO ===== */
+        footer {
+            background: var(--cinza-escuro);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            color: var(--amarelo-sol);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-col p {
+            color: #dddddd;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #dddddd;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--amarelo-sol);
+        }
+
+        .footer-col i {
+            margin-right: 8px;
+            color: var(--amarelo-sol);
+        }
+
+        .footer-col a {
+            color: #dddddd;
+            text-decoration: none;
+        }
+
+        .footer-col a:hover {
+            color: var(--amarelo-sol);
+        }
+
+        .footer-social {
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .footer-social a:hover {
+            background: var(--amarelo-sol);
+            color: #000;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        .copyright p {
+            color: #bbbbbb;
+            font-size: 0.95rem;
+        }
+
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 1100px) {
+            .carrossel-container {
+                max-width: 900px;
+                height: 500px;
+            }
+            
+            .slide-texto {
+                padding: 40px;
+            }
+            
+            .slide-titulo {
+                font-size: 1.8rem;
+            }
+            
+            .slide-descricao {
+                font-size: 1rem;
+            }
+            
+            .nav-links li {
+                margin: 0 12px;
+            }
+            
+            .header-logo-img {
+                height: 80px; /* Mantém grande em telas menores */
+                max-width: 400px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .carrossel-container {
+                height: 450px;
+                max-width: 700px;
+            }
+            
+            .slide-content {
+                flex-direction: column;
+            }
+            
+            .slide-imagem {
+                flex: 0 0 45%;
+            }
+            
+            .slide-texto {
+                flex: 0 0 55%;
+                padding: 30px;
+            }
+            
+            .slide-titulo {
+                font-size: 1.6rem;
+            }
+            
+            .sobre-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sobre-img {
+                height: 350px;
+                order: -1;
+            }
+            
+            /* Menu mobile */
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background: rgba(255, 255, 255, 0.98);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                padding: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .nav-links a {
+                font-size: 1.3rem;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            /* Logo maior no mobile */
+            .header-logo-img {
+                height: 75px; /* Continua grande no mobile */
+                max-width: 380px;
+            }
+            
+            .hero {
+                margin-top: 90px;
+                padding: 150px 0 100px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .carrossel-container {
+                height: 700px;
+                max-width: 500px;
+            }
+            
+            .slide-content {
+                flex-direction: column;
+            }
+            
+            .slide-imagem {
+                flex: 0 0 40%;
+            }
+            
+            .slide-texto {
+                flex: 0 0 60%;
+                padding: 25px;
+            }
+            
+            .slide-titulo {
+                font-size: 1.4rem;
+            }
+            
+            .carrossel-btn-nav {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            section { padding: 70px 0; }
+            .hero { 
+                padding: 130px 0 80px; 
+            }
+            h1 { font-size: 2rem; }
+            h2 { font-size: 2rem; }
+            
+            .servico-item {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px;
+                gap: 20px;
+            }
+            
+            .servico-icon {
+                margin: 0 auto;
+            }
+            
+            /* Header mobile */
+            header {
+                height: 85px; /* Ainda maior no mobile */
+            }
+            
+            .nav-container {
+                height: 85px;
+            }
+            
+            .header-logo-img {
+                height: 70px; /* Continua grande */
+                max-width: 350px;
+            }
+            
+            .mobile-menu-btn {
+                font-size: 1.2rem;
+            }
+            
+            .hero {
+                margin-top: 85px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .carrossel-container {
+                height: 650px;
+                max-width: 100%;
+                border-radius: 15px;
+            }
+            
+            .slide-content {
+                flex-direction: column;
+            }
+            
+            .slide-imagem {
+                flex: 0 0 35%;
+            }
+            
+            .slide-texto {
+                flex: 0 0 65%;
+                padding: 20px;
+            }
+            
+            .slide-titulo {
+                font-size: 1.3rem;
+            }
+            
+            .slide-descricao {
+                font-size: 0.95rem;
+            }
+            
+            .carrossel-btn-nav {
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+            
+            .carrossel-btn-nav.prev {
+                left: 10px;
+            }
+            
+            .carrossel-btn-nav.next {
+                right: 10px;
+            }
+            
+            .carrossel-counter {
+                bottom: 15px;
+                right: 15px;
+                font-size: 0.9rem;
+                padding: 6px 15px;
+            }
+            
+            h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.6rem; }
+            
+            .container {
+                width: 95%;
+                padding: 0 10px;
+            }
+            
+            .header-logo-img {
+                height: 65px; /* Grande mesmo em telas pequenas */
+                max-width: 300px;
+            }
+            
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            /* Header mobile */
+            header {
+                height: 80px;
+            }
+            
+            .nav-container {
+                height: 80px;
+            }
+            
+            .header-logo-img {
+                height: 60px; /* Ainda ocupa boa parte do header */
+                max-width: 280px;
+            }
+            
+            .hero {
+                margin-top: 80px;
+                padding: 120px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .hero p {
+                font-size: 0.95rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .carrossel-container {
+                height: 600px;
+            }
+            
+            .slide-imagem {
+                flex: 0 0 30%;
+            }
+            
+            .slide-texto {
+                flex: 0 0 70%;
+            }
+            
+            .carrossel-indicators {
+                gap: 10px;
+                margin-top: 25px;
+            }
+            
+            .carrossel-indicator {
+                width: 12px;
+                height: 12px;
+            }
+            
+            .header-logo-img {
+                height: 58px; /* Máximo possível */
+                max-width: 250px;
+            }
+            
+            .hero {
+                padding: 100px 0 50px;
+            }
+        }
+
+        /* Para telas muito pequenas */
+        @media (max-width: 380px) {
+            .header-logo-img {
+                height: 55px;
+                max-width: 220px;
+            }
+            
+            .hero h1 {
+                font-size: 1.4rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BOTÃO WHATSAPP -->
+    <a href="https://wa.me/5594991030793?text=Olá! Gostaria de saber mais sobre os serviços da NSX Empreendimentos" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- HEADER COM LOGO MUITO GRANDE (ÚNICA LOGO DO SITE) -->
+    <header id="header" class="visible">
+        <div class="container nav-container">
+            <!-- LOGO MUITO GRANDE NO HEADER (lado esquerdo) - MAIOR QUE ANTES -->
+            <div class="header-logo">
+                <img 
+                    src="https://i.ibb.co/Ngzpfpzw/In-cio.png"
+                    alt="NSX Empreendimentos"
+                    class="header-logo-img"
+                >
+            </div>
+
+            <!-- Menu mobile (lado direito) -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Menu desktop (lado direito) -->
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Quem Somos</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION SIMPLIFICADA -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="animate__animated animate__fadeInDown">Soluções Especializadas para sua necessidade!</h1>
+                <p class="animate__animated animate__fadeInUp">
+                    Oferecemos serviços completos em energia solar, construção civil e elétrica industrial. 
+                    Combinação perfeita entre tecnologia, qualidade e eficiência para transformar seus projetos.
+                </p>
+                
+                <div class="hero-btn animate__animated animate__fadeInUp">
+                    <a href="#servicos" class="btn btn-amarelo">Conheça Nossos Serviços</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO QUEM SOMOS -->
+    <section class="sobre" id="sobre">
+        <div class="container">
+            <h2>Quem Somos</h2>
+            <div class="sobre-content">
+                <div class="sobre-texto">
+                    <p>A <strong>NSX Empreendimentos</strong> atua nos segmentos de <strong>energia solar fotovoltaica, construção civil e elétrica industrial</strong>,  oferecendo soluções técnicas completas para aplicações residenciais, comerciais e industriais. Nossa atuação envolve desde o planejamento e desenvolvimento dos projetos até a execução, implantação e entrega final dos sistemas e obras.</p>
+                    <p>Trabalhamos com foco em qualidade, segurança e eficiência operacional, seguindo rigorosamente as normas técnicas vigentes, os prazos estabelecidos e as necessidades específicas de cada cliente. Cada projeto é desenvolvido de forma personalizada, visando desempenho, confiabilidade e durabilidade das soluções implementadas.</p>
+                    <p>Contamos com uma equipe técnica qualificada e em constante atualização, preparada para executar serviços com alto padrão técnico e responsabilidade.</p>
+                </div>
+                <div class="sobre-img">
+                    <img src="https://www.aswbrasil.com.br/wp-content/uploads/2019/06/engenheiro-eletrecista-06.jpg" alt="Equipe NSX trabalhando">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA COM CARROSSEL MODERNO -->
+    <section class="galeria-servicos" id="galeria">
+        <div class="container">
+            <div class="galeria-header">
+                <h2>Galeria de Serviços</h2>
+                <p style="max-width: 800px; margin: 0 auto 50px;">Explore nossos trabalhos em energia solar, construção civil e elétrica industrial. Cada projeto reflete nosso compromisso com qualidade e excelência.</p>
+            </div>
+            
+            <!-- CARROSSEL MODERNO - UMA IMAGEM POR VEZ -->
+            <div class="carrossel-container">
+                <!-- Contador de slides -->
+                <div class="carrossel-counter">
+                    <span id="currentSlide">1</span> / <span id="totalSlides">6</span>
+                </div>
+                
+                <!-- Botões de navegação -->
+                <button class="carrossel-btn-nav prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <button class="carrossel-btn-nav next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <!-- SLIDE 1 - ENERGIA SOLAR -->
+                <div class="carrossel-slide active" data-index="0">
+                    <div class="slide-content">
+                        <div class="slide-imagem">
+                            <img src="https://bydenergia.com/wp-content/uploads/2025/08/Quanto-custa-energia-solar-residencial-capa.jpg" 
+                                 alt="Instalação Solar Residencial">
+                        </div>
+                        <div class="slide-texto">
+                            <span class="slide-categoria">Energia Solar</span>
+                            <h3 class="slide-titulo">Usina Residencial</h3>
+                            <p class="slide-descricao">
+                                Instalação completa com 10 painéis solares de alta eficiência para residências. 
+                                Sistema projetado para reduzir em até 90% sua conta de energia, com garantia de 
+                                25 anos de performance.
+                            </p>
+                            <a href="#contato" class="btn btn-amarelo">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SLIDE 2 - ENERGIA SOLAR -->
+                <div class="carrossel-slide" data-index="1">
+                    <div class="slide-content">
+                        <div class="slide-imagem">
+                            <img src="https://static.wixstatic.com/media/2debfa_5cb9c83856594b25ab15b7bd7383f4a6~mv2.jpg/v1/fill/w_568,h_460,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/2debfa_5cb9c83856594b25ab15b7bd7383f4a6~mv2.jpg" 
+                                 alt="Sistema Solar Comercial">
+                        </div>
+                        <div class="slide-texto">
+                            <span class="slide-categoria">Energia Solar</span>
+                            <h3 class="slide-titulo">Usina Comercial</h3>
+                            <p class="slide-descricao">
+                                Sistema solar fotovoltaico para comércios. Capaz de gerar 
+                                economia significativa nos custos operacionais, com retorno do investimento 
+                                em menos de 4 anos.
+                            </p>
+                            <a href="#contato" class="btn btn-amarelo">Projeto Comercial</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SLIDE 3 - CONSTRUÇÃO CIVIL -->
+                <div class="carrossel-slide" data-index="2">
+                    <div class="slide-content">
+                        <div class="slide-imagem">
+                            <img src="https://conteudo.solutudo.com.br/wp-content/uploads/2019/10/desenho-tecnico.jpg" 
+                                 alt="Projeto Civil">
+                        </div>
+                        <div class="slide-texto">
+                            <span class="slide-categoria">Construção Civil</span>
+                            <h3 class="slide-titulo">Projetos Arquitetônicos</h3>
+                            <p class="slide-descricao">
+                                Desenvolvimento de projetos civis completos, desde a concepção até a execução. 
+                                Trabalhamos com os melhores materiais e técnicas para garantir durabilidade e 
+                                qualidade em todas as etapas.
+                            </p>
+                            <a href="#contato" class="btn btn-amarelo">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SLIDE 4 - CONSTRUÇÃO CIVIL -->
+                <div class="carrossel-slide" data-index="3">
+                    <div class="slide-content">
+                        <div class="slide-imagem">
+                            <img src="https://portalodia.com/storage/images/ZvtCzRuKnGy1xceGCiu1Mb6pnCtEnh59DbcdMRqc.jpg" 
+                                 alt="Projeto Minha Casa Minha Vida">
+                        </div>
+                        <div class="slide-texto">
+                            <span class="slide-categoria">Construção Civil</span>
+                            <h3 class="slide-titulo">Minha Casa Minha Vida</h3>
+                            <p class="slide-descricao">
+                                Construção de unidades habitacionais. Projeto desenvolvido 
+                                com foco em qualidade, segurança e conforto para as famílias beneficiadas.
+                            </p>
+                            <a href="#contato" class="btn btn-amarelo">Saber Mais</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SLIDE 5 - ELÉTRICA INDUSTRIAL -->
+                <div class="carrossel-slide" data-index="4">
+                    <div class="slide-content">
+                        <div class="slide-imagem">
+                            <img src="https://www.startekautomacao.com.br/media/upload/informacoes/informacao/montagem-de-paineis-eletricos.jpg" 
+                                 alt="Painel Elétrico Industrial">
+                        </div>
+                        <div class="slide-texto">
+                            <span class="slide-categoria">Elétrica Industrial</span>
+                            <h3 class="slide-titulo">Elétrica Industrial Completa</h3>
+                            <p class="slide-descricao">
+                                Soluções elétricas para indústrias de todos os portes. Montagem de painéis, 
+                                instalações de força e comando, adequação às normas de segurança e muito mais.
+                            </p>
+                            <a href="#contato" class="btn btn-amarelo">Visita Técnica</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SLIDE 6 - ELÉTRICA INDUSTRIAL -->
+                <div class="carrossel-slide" data-index="5">
+                    <div class="slide-content">
+                        <div class="slide-imagem">
+                            <img src="https://fullconnection.com.br/site/wp-content/uploads/2018/03/paineleletrico.jpg" 
+                                 alt="Manutenção Elétrica">
+                        </div>
+                        <div class="slide-texto">
+                            <span class="slide-categoria">Elétrica Industrial</span>
+                            <h3 class="slide-titulo">Manutenção Preventiva</h3>
+                            <p class="slide-descricao">
+                                Serviços de manutenção preventiva e corretiva para sistemas elétricos industriais 
+                                e residenciais. Evite paralisações e garanta a segurança de sua operação.
+                            </p>
+                            <a href="#contato" class="btn btn-amarelo">Agendar Manutenção</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- INDICADORES DO CARROSSEL -->
+            <div class="carrossel-indicators" id="carrosselIndicators">
+                <!-- Os indicadores serão gerados pelo JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS DETALHADOS -->
+    <section class="servicos-detalhados" id="servicos">
+        <div class="container">
+            <h2>Nossos Serviços</h2>
+            <div class="servicos-lista">
+                <!-- ENERGIA SOLAR -->
+                <div class="servico-item">
+                    <div class="servico-icon">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+                    <div class="servico-texto">
+                        <h3>Energia Solar Fotovoltaica</h3>
+                        <p>Projeto, instalação e manutenção de sistemas fotovoltaicos residenciais e comerciais.</p>
+                        <ul>
+                            <li>Estudo de viabilidade técnica e econômica</li>
+                            <li>Homologação junto à concessionária</li>
+                            <li>Manutenção preventiva e corretiva</li>
+                            <li>Monitoramento e suporte técnico</li>
+                        </ul>
+                        <a href="#contato" class="btn btn-amarelo">Solicitar Orçamento</a>
+                    </div>
+                </div>
+
+                <!-- CONSTRUÇÃO CIVIL -->
+                <div class="servico-item">
+                    <div class="servico-icon">
+                        <i class="fas fa-hard-hat"></i>
+                    </div>
+                    <div class="servico-texto">
+                        <h3>Construção Civil</h3>
+                        <p>Execução de obras civis com foco em qualidade, segurança e cumprimento de prazos.</p>
+                        <ul>
+                            <li>Obras residenciais e comerciais</li>
+                            <li>Reformas e ampliações</li>
+                            <li>Estruturas em concreto</li>
+                            <li>Acompanhamento técnico e planejamento</li>
+                        </ul>
+                        <a href="#contato" class="btn btn-amarelo">Falar com Especialista</a>
+                    </div>
+                </div>
+
+                <!-- ELÉTRICA INDUSTRIAL -->
+                <div class="servico-item">
+                    <div class="servico-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <div class="servico-texto">
+                        <h3>Elétrica Industrial</h3>
+                        <p>Soluções elétricas industriais com alto padrão técnico e segurança operacional.</p>
+                        <ul>
+                            <li>Instalações elétricas industriais</li>
+                            <li>Montagem de painéis elétricos</li>
+                            <li>Manutenção preventiva e corretiva</li>
+                            <li>Adequações conforme NR-10</li>
+                        </ul>
+                        <a href="#contato" class="btn btn-amarelo">Solicitar Visita Técnica</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DIFERENCIAIS -->
+    <section class="diferenciais">
+        <div class="container">
+            <h2></h2>
+            <div class="diferenciais-grid">
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Experiência Comprovada</h3>
+                    <p></p>
+                </div>
+                
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Suporte Completo</h3>
+                    <p></p>
+                </div>
+                
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3>Qualidade Garantida</h3>
+                    <p></p>
+                </div>
+                
+                <div class="diferencial-card">
+                    <div class="diferencial-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Transparência Total</h3>
+                    <p></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO CTA -->
+    <section class="cta" id="contato">
+        <div class="container">
+            <h2></h2>
+            <p>Solicite um <strong>orçamento gratuito</strong> e sem compromisso!</p>
+            
+            <a href="https://wa.me/5594991030793?text=Olá! Gostaria de solicitar um orçamento" class="btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Solicitar Orçamento pelo WhatsApp
+            </a>
+            
+            <div class="contato-info">
+                <div class="contato-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p>(94) 99103-0793</p>
+                </div>
+                
+                <div class="contato-item">
+                    <i class="fas fa-phone"></i>
+                    <h3>Telefone</h3>
+                    <p>(94) 99103-0793</p>
+                </div>
+                
+                <div class="contato-item">
+                    <i class="fas fa-envelope"></i>
+                    <h3>E-mail</h3>
+                    <p>nsxempreendimentos@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- COLUNA 1 - APENAS DESCRIÇÃO (SEM LOGO) -->
+                <div class="footer-col">
+                    <h3></h3>
+                    <p>
+                        A <strong>NSX Empreendimentos</strong> atua com energia solar fotovoltaica, construção civil e elétrica industrial, oferecendo soluções completas, seguras e eficientes.
+                    </p>
+                </div>
+
+                <!-- COLUNA 2 - LINKS -->
+                <div class="footer-col">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Início</a></li>
+                        <li><a href="#sobre">Quem Somos</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#galeria">Galeria</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+
+                <!-- COLUNA 3 - CONTATO -->
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <p>
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/5594991030793" target="_blank">(94) 99103-0793</a>
+                    </p>
+                    <p>
+                        <i class="fas fa-envelope"></i>
+                        nsxempreendimentos@gmail.com
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/5594991030793" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DIREITOS -->
+            <div class="copyright">
+                <p>© NSX Empreendimentos Ltda – CNPJ: 55.655.629/0001-61 – AV FELIX CLEMENTE MALCHER - Qd: 40 - Lt: 08 – Pioneiro – Barcarena - PA – e-mail: nsxempreendimentos@gmail.com</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const body = document.body;
+        
+        mobileMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+            
+            if (navLinks.classList.contains('active')) {
+                body.style.overflow = 'hidden';
+            } else {
+                body.style.overflow = 'auto';
+            }
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                body.style.overflow = 'auto';
+            });
+        });
+        
+        // Fechar menu ao clicar fora
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target) && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                body.style.overflow = 'auto';
+            }
+        });
+
+        // ===== CARROSSEL MODERNO - NAVEGAÇÃO MANUAL APENAS =====
+        const carrosselSlides = document.querySelectorAll('.carrossel-slide');
+        const prevBtn = document.querySelector('.carrossel-btn-nav.prev');
+        const nextBtn = document.querySelector('.carrossel-btn-nav.next');
+        const carrosselIndicators = document.getElementById('carrosselIndicators');
+        const currentSlideSpan = document.getElementById('currentSlide');
+        const totalSlidesSpan = document.getElementById('totalSlides');
+        
+        let currentIndex = 0;
+        let totalSlides = carrosselSlides.length;
+        
+        // Inicializar contador
+        totalSlidesSpan.textContent = totalSlides;
+        currentSlideSpan.textContent = currentIndex + 1;
+        
+        // Criar indicadores
+        function createIndicators() {
+            carrosselIndicators.innerHTML = '';
+            
+            for (let i = 0; i < totalSlides; i++) {
+                const indicator = document.createElement('button');
+                indicator.classList.add('carrossel-indicator');
+                if (i === currentIndex) indicator.classList.add('active');
+                
+                indicator.addEventListener('click', () => {
+                    goToSlide(i);
+                });
+                
+                carrosselIndicators.appendChild(indicator);
+            }
+        }
+        
+        // Atualizar contador
+        function updateCounter() {
+            currentSlideSpan.textContent = currentIndex + 1;
+        }
+        
+        // Ir para slide específico
+        function goToSlide(index) {
+            // Remover classe active do slide atual
+            carrosselSlides[currentIndex].classList.remove('active');
+            
+            // Atualizar índice
+            currentIndex = index;
+            
+            // Adicionar classe active ao novo slide
+            carrosselSlides[currentIndex].classList.add('active');
+            
+            // Atualizar indicadores
+            updateIndicators();
+            
+            // Atualizar contador
+            updateCounter();
+        }
+        
+        // Atualizar indicadores
+        function updateIndicators() {
+            const indicators = document.querySelectorAll('.carrossel-indicator');
+            indicators.forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentIndex);
+            });
+        }
+        
+        // Próximo slide
+        function nextSlide() {
+            let nextIndex = currentIndex + 1;
+            if (nextIndex >= totalSlides) {
+                nextIndex = 0;
+            }
+            goToSlide(nextIndex);
+        }
+        
+        // Slide anterior
+        function prevSlide() {
+            let prevIndex = currentIndex - 1;
+            if (prevIndex < 0) {
+                prevIndex = totalSlides - 1;
+            }
+            goToSlide(prevIndex);
+        }
+        
+        // Event listeners para navegação
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+        });
+        
+        // Navegação por teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (e.key === 'ArrowRight') {
+                nextSlide();
+            }
+        });
+        
+        // Inicializar carrossel
+        createIndicators();
+        
+        // Scroll suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== HEADER QUE ESCONDE/MOSTRA AO ROLAR =====
+        const header = document.getElementById('header');
+        let lastScrollTop = 0;
+        const scrollThreshold = 100;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Se rolar para baixo mais que o threshold
+            if (currentScroll > lastScrollTop && currentScroll > scrollThreshold) {
+                // Esconde o header
+                header.classList.remove('visible');
+                header.classList.add('hidden');
+            } else {
+                // Mostra o header (rolou para cima ou está no topo)
+                header.classList.remove('hidden');
+                header.classList.add('visible');
+            }
+            
+            // Efeito de sombra quando não está no topo
+            if (currentScroll > 50) {
+                header.style.boxShadow = '0 10px 30px rgba(0,0,0,0.15)';
+            } else {
+                header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.08)';
+            }
+            
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        });
+    </script>
+</body>
+</html>
